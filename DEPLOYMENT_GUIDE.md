@@ -72,8 +72,9 @@ Capstone_project/
    - **Branch**: `deploy`
    - **Root Directory**: (leave empty - uses root)
    - **Runtime**: `Python 3`
-   - **Build Command**: `pip install -r requirements.txt`
-   - **Start Command**: `uvicorn api_server:app --host 0.0.0.0 --port $PORT --workers 1`
+   - **Build Command**: `chmod +x render-build.sh && ./render-build.sh`
+   - **Start Command**: `uvicorn api_server:app --host 0.0.0.0 --port $PORT --workers 1 --timeout-keep-alive 120`
+   - **Instance Type**: ⚠️ **Starter** (Free tier will likely run out of memory)
 
 5. **Set Environment Variables** (click "Advanced" or go to Environment tab):
    ```
@@ -103,9 +104,12 @@ Capstone_project/
     - You should see: `{"status":"Cognitive Adaptive AI Tutor API running","version":"2.0.0"}`
 
 ### Important Notes for Render:
+- ⚠️ **Free tier (512 MB) will likely fail with OOM** - This app needs 1-2 GB RAM due to ML dependencies
+- **Recommended**: Use **Starter plan ($7/month, 2 GB RAM)** for reliable deployment
 - **Free tier sleeps after 15 minutes of inactivity** - first request may take 30-60 seconds
 - **Ensure `Procfile` and `runtime.txt` are in the root directory**
 - **The `/data` directory may need persistent storage** - consider using Render Disks for production
+- **If deployment fails with "Exited with status 137"** - See `RENDER_TROUBLESHOOTING.md`
 
 ---
 
